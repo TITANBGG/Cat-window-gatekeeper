@@ -25,5 +25,7 @@ TestResults.xml
 ### Python ###
 .venv/
 tmp/
+build/
+dist/
 __pycache__/
 *.py[cod]

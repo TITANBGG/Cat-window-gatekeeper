@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 import pygetwindow as gw
+from PIL import Image, ImageTk
 
 
 APP_NAME = "Ali Focus Gatekeeper"
@@ -42,7 +43,22 @@ class FocusOverlay:
             font=("Segoe UI", 18, "bold"),
             fg="#7dd3fc",
             bg="#121826",
-        ).pack(pady=(90, 20))
+        ).pack(pady=(40, 20))
+
+        # Kedi resmini yükle ve göster
+        try:
+            cat_image_path = Path(__file__).parent / "assets" / "HG3LPDhakAA4r1c.jpg"
+            if cat_image_path.exists():
+                cat_image = Image.open(cat_image_path)
+                # Resmi 300x300'e ölçeklendir
+                cat_image.thumbnail((300, 300), Image.Resampling.LANCZOS)
+                cat_photo = ImageTk.PhotoImage(cat_image)
+                
+                cat_label = tk.Label(container, image=cat_photo, bg="#121826")
+                cat_label.image = cat_photo  # Referansı tut
+                cat_label.pack(pady=20)
+        except Exception as e:
+            print(f"Kedi resmi yüklenemedi: {e}")
 
         tk.Label(
             container,

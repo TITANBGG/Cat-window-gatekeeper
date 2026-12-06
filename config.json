@@ -6,8 +6,8 @@
   "apps": [
     {
       "process_name": "chrome.exe",
-      "time_limit_minutes": 45,
-      "description": "Tarayici odak siniri",
+      "time_limit_minutes": 0.083,
+      "description": "Tarayici odak siniri (TEST: 5 sn)",
       "window_keywords": ["chrome", "google chrome", "youtube", "reddit"]
     },
     {
